@@ -4,6 +4,9 @@ import { getLanguage, setLanguage, t } from './i18n.js'
 import { escapeHtml as h, openDialog, postJson, httpUrl } from './shared/dom.js'
 
 const env = import.meta.env
+const webappUrl = httpUrl(env.VITE_WEBAPP_URL)
+const loginUrl = httpUrl(env.VITE_LOGIN_URL) || (webappUrl ? new URL('/iam/sign-in', webappUrl).href : null)
+const signupUrl = httpUrl(env.VITE_SIGNUP_URL) || (webappUrl ? new URL('/iam/sign-up', webappUrl).href : null)
 const videos = import.meta.glob('/public/assets/videos/*.mp4', { eager: true, query: '?url', import: 'default' })
 
 export function renderLanding(root, onAuthenticated) {
@@ -86,10 +89,11 @@ export function renderLanding(root, onAuthenticated) {
     root.querySelectorAll('.site-footer__bottom button').forEach((button, index) => {
       button.onclick = () => showAccess({ mode: 'legal', document: index === 0 ? 'terms' : 'privacy' })
     })
-    // Preserve the links to the separately hosted product application.
     root.querySelectorAll('a[href*="/iam/sign-"]').forEach(link => {
-      const url = httpUrl(link.href.includes('sign-in') ? env.VITE_LOGIN_URL : env.VITE_SIGNUP_URL)
-      if (url) link.href = url
+      const path = new URL(link.href).pathname
+      const configuredUrl = path.endsWith('/sign-in') ? loginUrl : signupUrl
+      if (configuredUrl) link.href = configuredUrl
+      else if (env.DEV) link.href = new URL(path, 'http://localhost:5173').href
     })
     bindRemoteForm('.contact-form', env.VITE_CONTACT_FORM_ENDPOINT, 'contact', '.contact-form__status')
     bindRemoteForm('.newsletter', env.VITE_NEWSLETTER_ENDPOINT, 'footer', '.newsletter__status')
@@ -131,7 +135,9 @@ export function renderLanding(root, onAuthenticated) {
 
   function showAccess(detail = {}, existing = false) {
     const mode = detail.mode || 'signup'
-    const external = httpUrl(mode === 'legal' ? (detail.document === 'terms' ? env.VITE_TERMS_URL : env.VITE_PRIVACY_URL) : mode === 'login' ? env.VITE_LOGIN_URL : env.VITE_SIGNUP_URL)
+    const external = mode === 'legal'
+      ? httpUrl(detail.document === 'terms' ? env.VITE_TERMS_URL : env.VITE_PRIVACY_URL)
+      : mode === 'login' ? loginUrl : signupUrl
     if (external) { window.location.assign(external); return }
     const dialog = root.querySelector('.access-dialog')
     const title = mode === 'legal' ? t('access.legalTitle') : t(`${mode}.title`)

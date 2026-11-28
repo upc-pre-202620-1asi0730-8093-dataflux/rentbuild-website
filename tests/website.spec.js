@@ -41,6 +41,30 @@ test('language switches, preserves entered contact values and persists after rel
   await expect(page.locator('h1')).toHaveText('Gestiona tu maquinaria con control total.')
 })
 
+test('access and pricing buttons open the configured webapp in both languages', async ({ page }) => {
+  const webapp = 'https://webapp.rentbuild.test'
+  const landing = 'http://127.0.0.1:4183'
+  await page.route(`${webapp}/**`, route => route.fulfill({ contentType: 'text/html', body: '<h1>RentBuild Webapp</h1>' }))
+
+  const links = [
+    ['.navbar__actions a[href*="sign-in"]', 'sign-in'],
+    ['.navbar__actions a[href*="sign-up"]', 'sign-up'],
+    ['.hero__copy .btn', 'sign-up'],
+    ['.pricing-card .btn', 'sign-up'],
+  ]
+
+  for (const [selector, route] of links) {
+    await page.goto(landing)
+    await page.locator(selector).first().click()
+    await expect(page).toHaveURL(`${webapp}/iam/${route}`)
+  }
+
+  await page.goto(landing)
+  await page.locator('.language-switch').click()
+  await page.getByRole('link', { name: 'Ingresar', exact: true }).click()
+  await expect(page).toHaveURL(`${webapp}/iam/sign-in`)
+})
+
 test('accordion, billing selection and accessible dialogs work', async ({ page }) => {
   await page.goto('/')
   const buttons = page.locator('.showcase__item button')
