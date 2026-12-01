@@ -39,7 +39,7 @@ Al modificar los textos o la estructura de una sección, actualizar ambas planti
 - Selector EN/ES con persistencia, navegación por secciones y menú móvil con cierre mediante Escape.
 - Acordeones, selección de facturación mensual/anual y selección de plan.
 - Diálogos con bloqueo de desplazamiento y restauración del foco.
-- Enlaces de ingreso y registro a `https://dataflux-webapp.vercel.app/iam/sign-in` y `/iam/sign-up`, como en el repositorio original.
+- Enlaces de ingreso y registro a `https://dataflux-webapp-eight.vercel.app/iam/sign-in` y `/iam/sign-up`, como en el repositorio original.
 - Registro e ingreso de demostración desde el diálogo de planes, con sesión durante la pestaña activa y cierre de sesión.
 - Panel con perfil, inventario, registro de maquinaria, solicitudes, alquileres activos, mantenimiento, incidentes, historial filtrado y catálogo con filtros.
 - Detalle de maquinaria accesible por ratón y teclado. Registrar mantenimiento actualiza el estado, la fecha y el historial de la maquinaria.
