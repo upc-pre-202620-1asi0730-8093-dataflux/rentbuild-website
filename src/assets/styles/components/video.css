@@ -1,42 +1,29 @@
 
-.video-placeholder {
-  position: relative;
-  width: 100%;
-  height: 100%;
-  background: #111;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-direction: column;
+.video-figure {
+  display: grid;
+  gap: 10px;
+  min-width: 0;
+  margin: 0;
+  scroll-margin-top: clamp(110px, 11vw, 160px);
 }
-.vp-play-btn {
-  width: clamp(68px, 11vw, 168px);
-  height: auto;
-  opacity: 0.9;
-  transition: opacity 0.2s, transform 0.2s;
+.video-figure__title {
+  color: var(--color-navy);
+  font-size: 18px;
+  font-weight: 600;
 }
-.vp-status { position: absolute; bottom: 12px; color: #cbd5e1; font-size: 12px; }
-.vp-play-btn:hover,
-.video-frame:hover .vp-play-btn {
-  opacity: 1;
-  transform: scale(1.08);
+.video-figure .video-frame {
+  aspect-ratio: 16 / 9;
+  max-width: none;
+  margin: 0;
+  border: clamp(4px, 1vw, 12px) solid #f5d9a6;
+  border-radius: 16px;
 }
-.vp-play-btn svg {
-  width: 100%;
-  height: 100%;
+#product-video .video-frame {
+  min-height: 216px;
 }
-.vp-progress {
-  position: absolute;
-  bottom: 0;
-  left: 0;
-  right: 0;
-  height: 3px;
-  background: rgba(255,255,255,0.15);
-}
-.vp-progress__bar {
+.video-frame iframe {
   display: block;
+  width: 100%;
   height: 100%;
-  width: 32%;
-  background: #FF0000;
-  border-radius: 2px;
+  border: 0;
 }
