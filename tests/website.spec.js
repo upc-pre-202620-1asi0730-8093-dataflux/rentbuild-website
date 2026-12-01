@@ -21,7 +21,7 @@ test('production page retains all sections, artwork and external app links', asy
   await expect(page.locator('main section[id]')).toHaveCount(9)
   await expect(page.locator('h1')).toHaveText('Manage your machinery with total control.')
   await expect(page.locator('.team-card')).toHaveCount(5)
-  await expect(page.locator('.navbar__actions a').first()).toHaveAttribute('href', 'https://dataflux-webapp.vercel.app/iam/sign-in')
+  await expect(page.locator('.navbar__actions a').first()).toHaveAttribute('href', 'https://dataflux-webapp-eight.vercel.app/iam/sign-in')
   await page.locator('img').evaluateAll(images => images.forEach(img => { img.loading = 'eager' }))
   await page.locator('#contact').scrollIntoViewIfNeeded()
   await expect.poll(() => page.locator('img').evaluateAll(images => images.every(img => img.complete && img.naturalWidth > 0))).toBe(true)

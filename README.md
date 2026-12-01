@@ -39,8 +39,8 @@ Al modificar los textos o la estructura de una sección, actualizar ambas planti
 - Selector EN/ES con persistencia, navegación por secciones y menú móvil con cierre mediante Escape.
 - Acordeones, selección de facturación mensual/anual y selección de plan.
 - Diálogos con bloqueo de desplazamiento y restauración del foco.
-- Los enlaces de ingreso y registro abren el webapp. Los botones de planes también lo abren cuando se configura `VITE_WEBAPP_URL`.
-- Si no se configura un destino externo, el diálogo de planes conserva el registro y el ingreso de demostración.
+- Los enlaces de ingreso y registro abren el webapp de producción (`https://dataflux-webapp-eight.vercel.app/iam/sign-in` y `/iam/sign-up`). Los botones de planes también lo abren cuando se configura `VITE_WEBAPP_URL`.
+- Si no se configura un destino externo, el diálogo de planes conserva el registro y el ingreso de demostración, con sesión durante la pestaña activa y cierre de sesión.
 - Panel con perfil, inventario, registro de maquinaria, solicitudes, alquileres activos, mantenimiento, incidentes, historial filtrado y catálogo con filtros.
 - Detalle de maquinaria accesible por ratón y teclado. Registrar mantenimiento actualiza el estado, la fecha y el historial de la maquinaria.
 - Contacto y newsletter con validación, control de envíos repetidos, espera máxima de 10 segundos y mensajes de éxito/error.
